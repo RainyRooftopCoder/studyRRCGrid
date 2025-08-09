@@ -1,0 +1,262 @@
+
+/* 선택된 행 */
+:host(.theme-white) .rrc-table tbody tr.is-selected,
+:host(.theme-dark) .rrc-table tbody tr.is-selected {
+    background: var(--selected);
+    /*outline: 2px solid var(--selected-br);*/
+}
+
+/* 테이블 공통 */
+/*:host(.theme-white),*/
+/*:host(.theme-dark) {*/
+/*    background-color: var(--bg);*/
+/*}*/
+
+:host(.theme-white) .rrc-table table,
+:host(.theme-dark) .rrc-table  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    width: 100%;
+    table-layout: fixed;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+:host(.theme-white) .rrc-table th,
+:host(.theme-white) .rrc-table td,
+:host(.theme-dark) .rrc-table th,
+:host(.theme-dark) .rrc-table td{
+    color: var(--text);
+}
+
+:host(.theme-white) .rrc-table thead th,
+:host(.theme-dark) .rrc-table  thead th {
+    position: sticky;
+    top: 0;              /* 고정 위치 */
+    background: white;   /* 배경 지정 (투명하면 내용이 비침) */
+    z-index: 2;          /* 다른 셀 위에 표시되도록 */
+    padding: 0.4rem;
+    font-size: 1rem;
+    background: var(--surface-muted);
+}
+
+/* 셀 보더 */
+:host(.theme-white) .rrc-table td,
+:host(.theme-dark)  .rrc-table td {
+    border-right: 0.1rem solid var(--border);
+    border-bottom: 0.1rem solid var(--border);
+}
+
+/* 포커스 */
+:host(.theme-white) .rrc-table td.cell-focused,
+:host(.theme-dark) .rrc-table  td.cell-focused {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+:host(.theme-white) .rrc-table input,
+:host(.theme-white) .rrc-table select,
+:host(.theme-white) .rrc-table textarea,
+:host(.theme-white) .rrc-table input[type="date"],
+:host(.theme-white) .rrc-table input[type="number"],
+:host(.theme-dark) .rrc-table  input,
+:host(.theme-dark) .rrc-table  select,
+:host(.theme-dark) .rrc-table  textarea,
+:host(.theme-dark) .rrc-table  input[type="date"],
+:host(.theme-dark) .rrc-table  input[type="number"],
+:host(.theme-white) .rrc-table td span,
+:host(.theme-dark) .rrc-table  td span {
+    background-color: transparent;
+    padding: 0.4rem 0 0.2rem 0;
+    margin: 0;
+    display: block;  /* ★ 이게 핵심 */
+    border: none;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    outline: none;
+    color: var(--text);
+}
+
+:host(.theme-dark) .rrc-table select {
+    background-color: rgba(15, 23, 42, 0.5); /* 옵션 배경 투명도 */
+    color: var(--text);
+}
+
+:host(.theme-dark) .rrc-table input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* 색 반전해서 흰색처럼 보이게 */
+}
+
+:host(.theme-white) .rrc-table .grid-input,
+:host(.theme-dark) .rrc-table .grid-input {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem; /* 버튼 간격 */
+    height: 100%; /* td 높이 채우기 */
+}
+
+:host(.theme-white) .rrc-table .grid-input label,
+:host(.theme-dark) .rrc-table .grid-input label {
+    display: flex;
+    align-items: center;
+    /*gap: 0.25rem;*/
+    white-space: nowrap;
+}
+
+:host(.theme-white) .rrc-table .grid-input input[type="radio"],
+:host(.theme-white) .rrc-table .grid-input input[type="checkbox"],
+:host(.theme-dark) .rrc-table .grid-input input[type="radio"],
+:host(.theme-dark) .rrc-table .grid-input input[type="checkbox"] {
+    margin: 0 0.2rem 0 0; /* 기본 여백 제거 */
+}
+
+/* 버튼 */
+:host(.theme-white) .rrc-table .grid-input button,
+:host(.theme-white) .rrc-table .rrc-toolbar button,
+:host(.theme-dark) .rrc-table .grid-input button,
+:host(.theme-dark) .rrc-table .rrc-toolbar button {
+    border-radius: 0.2rem;
+    background-color: var(--btn-bg);
+    color: var(--text);
+}
+
+:host(.theme-white) .rrc-table .grid-input button,
+:host(.theme-dark) .rrc-table .grid-input button {
+    border: 0.1rem solid var(--btn-border); /* 1px */
+}
+
+:host(.theme-white) .rrc-table .grid-input button:hover,
+:host(.theme-dark) .rrc-table .grid-input button:hover {
+    background-color: var(--btn-bg-hover);
+}
+
+:host(.theme-white) .rrc-table .grid-input button:active,
+:host(.theme-dark) .rrc-table .grid-input button:active {
+    background-color: var(--btn-bg-hover);
+    box-shadow: inset 0 0 3px rgba(0,0,0,0.2);
+}
+
+/* toolbar 버튼 영역 */
+:host .rrc-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.2rem;
+    margin-bottom: 0.5rem;
+}
+
+:host(.theme-white) .rrc-table .grid-input button:hover,
+:host(.theme-dark) .rrc-table .grid-input button:hover,
+:host .rrc-toolbar button:hover { background-color: var(--btn-bg-hover); }
+:host(.theme-white) .rrc-table .grid-input button:active,
+:host(.theme-dark) .rrc-table .grid-input button:active,
+:host .rrc-toolbar button:active { background-color: var(--btn-bg-active); }
+
+:host .rrc-toolbar button {
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+:host .rrc-toolbar button::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    width: 100%;
+    opacity: 0.2;
+    background: #2c3e50;
+    transition: width 0.3s ease;
+}
+
+:host .rrc-toolbar button:hover::after {
+    width: 0;
+}
+
+/* info 영역 */
+:host .rrc-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0.5rem 0 0.3rem 0;
+    font-size: 1rem;
+    color: var(--normal-text);
+}
+
+:host .rrc-info .count {
+    font-weight: 600;
+    padding-left: 0.5rem;
+}
+
+:host .rrc-info .page-size {
+    padding: 0.25rem 0.5rem;
+    font-size: 1rem;
+    border-radius: 0.375rem;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+    border: 1px solid var(--select-border);
+    background-color: var(--surface);
+}
+
+/* pagination 영역 */
+:host .rrc-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+:host .rrc-pagination .page-btn {
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.25rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-right: 0.3rem;
+    border: 1px solid var(--border);
+    background-color: var(--page-bg);
+    color: var(--text);
+}
+
+:host .rrc-pagination .page-btn:last-child {
+    margin-right: 0;
+}
+
+:host .rrc-pagination .page-btn.active {
+    background-color: var(--page-bg-active);
+    color: var(--text);
+}
+
+:host .page-arrow:hover,
+:host .rrc-pagination .page-btn:hover {
+    background-color: #f0f0f0;
+}
+
+:host .rrc-pagination .page-btn.active {
+    background-color: #efefef;
+    color: black;
+    border-color: #ccc;
+}
+
+:host .rrc-pagination .page-arrow {
+    background: transparent;
+    border: none;
+    padding: 0.25rem;
+    cursor: pointer;
+}
+
+:host .rrc-pagination .page-arrow img {
+    width: 2rem;
+    height: 2rem;
+    vertical-align: middle;
+    filter: grayscale(0.5);
+}
+
+:host .rrc-pagination .page-arrow:hover img {
+    filter: none;
+}

@@ -1,0 +1,36 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="content">
+<script type="module" defer src="/js/editWhiteGrid.js"></script>
+<!--  <form id="uploadForm">-->
+<!--    <input type="file" name="file" id="fileInput" />-->
+<!--    <button type="button" id="uploadBtn">업로드</button>-->
+<!--  </form>-->
+  <div id="grid"></div>
+<!--  <div id="grid1"></div>-->
+
+ <!-- <script>
+    document.getElementById("uploadBtn").addEventListener("click", () => {
+      const formData = new FormData();
+      const fileInput = document.getElementById("fileInput");
+
+      if (fileInput.files.length === 0) {
+        alert("파일을 선택해주세요.");
+        return;
+      }
+
+      formData.append("file", fileInput.files[0]);
+
+      fetch("/fileUpload", {
+        method: "POST",
+        body: formData
+      })
+              .then(res => res.text())
+              .then(result => {
+                alert("서버 응답: " + result);
+                // 또는 result를 특정 div에 출력
+              })
+              .catch(err => {
+                console.error("업로드 실패:", err);
+              });
+    });
+  </script>-->
+</div>
