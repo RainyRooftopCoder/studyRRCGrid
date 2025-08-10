@@ -1,4 +1,35 @@
 
+/* 둥근 모서리 */
+:host(.shape-round) .rrc-table {
+    border-radius: 1rem;
+    overflow: hidden; /* radius 적용 시 내부 잘림 방지 */
+}
+
+/* 테이블은 collapse 해제해야 모서리가 자연스러움 */
+:host(.shape-round) .rrc-table table {
+    border-collapse: separate; /* ← 중요 */
+    border-spacing: 0;
+}
+
+:host(.shape-round) .rrc-table thead tr {
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    overflow: hidden; /* radius 적용 시 내부 잘림 방지 */
+}
+
+:host(.shape-round) .rrc-table tbody tr {
+    border-bottom-left-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+    overflow: hidden;
+}
+
+/* 네모(기본) */
+:host(.shape-square) .rrc-table table,
+:host(.shape-square) .rrc-table thead th,
+:host(.shape-square) .rrc-table tbody td {
+    border-radius: 0;
+}
+
 /* 선택된 행 */
 :host(.theme-white) .rrc-table tbody tr.is-selected,
 :host(.theme-dark) .rrc-table tbody tr.is-selected {
@@ -38,6 +69,15 @@
     padding: 0.4rem;
     font-size: 1rem;
     background: var(--surface-muted);
+}
+
+/* rrc-style.css */
+:host(.theme-white) .rrc-table th:hover,
+:host(.theme-white) .rrc-table td:hover,
+:host(.theme-dark) .rrc-table th:hover,
+:host(.theme-dark) .rrc-table td:hover {
+    background-color: rgba(200, 200, 200, 0.3);
+    transition: background-color 0.2s ease;
 }
 
 /* 셀 보더 */
@@ -82,7 +122,7 @@
 }
 
 :host(.theme-dark) .rrc-table select {
-    background-color: rgba(15, 23, 42, 0.5); /* 옵션 배경 투명도 */
+    background-color: var(--bg);
     color: var(--text);
 }
 
@@ -218,9 +258,9 @@
     cursor: pointer;
     transition: all 0.2s ease;
     margin-right: 0.3rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--page-btn-border);
     background-color: var(--page-bg);
-    color: var(--text);
+    color: var(--normal-text);
 }
 
 :host .rrc-pagination .page-btn:last-child {
@@ -234,13 +274,14 @@
 
 :host .page-arrow:hover,
 :host .rrc-pagination .page-btn:hover {
-    background-color: #f0f0f0;
+    border-color: var(--border);
+    background-color: #efefef;
 }
 
 :host .rrc-pagination .page-btn.active {
     background-color: #efefef;
     color: black;
-    border-color: #ccc;
+    border-color: var(--border);
 }
 
 :host .rrc-pagination .page-arrow {

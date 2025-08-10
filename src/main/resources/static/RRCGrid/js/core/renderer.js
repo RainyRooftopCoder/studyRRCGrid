@@ -6,7 +6,8 @@ import {generateId} from "../utils/RRCGridUtils.js";
 export function renderHeader(columns) {
     const thead = document.createElement('thead');
     const tr = document.createElement('tr');
-    tr.id = generateId('tr');
+    // tr.id = generateId('tr');
+    tr.dataset.rowIdx = generateId('tr');
 
     columns.forEach(col => {
         const th = document.createElement('th');
@@ -43,7 +44,8 @@ export function renderBody(data, columns, mode = 'read') {
 
     data.forEach((row, rowIndex) => {
         const tr = document.createElement('tr');
-        tr.id = generateId('tr');
+        // tr.id = generateId('tr');
+        tr.dataset.rowIdx = generateId('tr');
 
         columns.forEach((col, colIndex) => {
             const td = document.createElement('td');

@@ -35,18 +35,24 @@ export default class RRCGrid extends HTMLElement {
     }
 
     setConfig(config = {}) {
+        this.theme = config.theme || 'white';
+        this.shape = config.shape || 'square';
+        this.classList.toggle(`theme-${this.theme}`, true);
+        this.classList.toggle(`shape-${this.shape}`, true);
+        /*
         const styleClass = config.gridStyle
             ? 'theme-' + config.gridStyle.split('-')[0] + ' shape-' + config.gridStyle.split('-')[1]
             : 'theme-white shape-square';
+        */
 
         this.config = {
             ...this.config,
             ...config,
-            className: styleClass || config.className || '', // 우선순위: gridStyle > className
+            //className: styleClass || config.className || '', // 우선순위: gridStyle > className
         };
 
-        this.classList.remove('theme-white','theme-dark','shape-round','shape-square');
-        styleClass.split(' ').forEach(c => this.classList.add(c));
+        //this.classList.remove('theme-white','theme-dark','shape-round','shape-square');
+        //styleClass.split(' ').forEach(c => this.classList.add(c));
 
         // ✅ 부모 DOM 스타일 조정 (width, height)
         const parent = document.querySelector('#' + config.parentId);

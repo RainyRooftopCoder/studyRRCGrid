@@ -15,30 +15,14 @@ export function bindEvents(gridInstance, tableEl) {
     });
 
     gridInstance.shadow.addEventListener('mouseover', (e) => {
-       const target = e.target;
-
-        const toolbarTh = target.closest('.rrc-table th');
-        const toolbarTd = target.closest('.rrc-table td');
-
-        if (toolbarTh || toolbarTd) {
-            (toolbarTh || toolbarTd).style.transition = 'background-color 0.2s ease';
-            (toolbarTh || toolbarTd).style.backgroundColor = 'rgba(200, 200, 200, 0.3)'; // 어두운 반투명 오버레이
-        }
+        const target = e.target;
     });
 
     gridInstance.shadow.addEventListener('mouseout', (e) => {
-       const target = e.target;
-
-        const toolbarTh = target.closest('.rrc-table th');
-        const toolbarTd = target.closest('.rrc-table td');
-
-
-        if (toolbarTh || toolbarTd) {
-            (toolbarTh || toolbarTd).style.backgroundColor = ''; // 원래 색으로 복구
-        }
+        const target = e.target;
     });
 
-    let targetId = '';
+    let targetIdx = '';
     gridInstance.shadow.addEventListener('click', (e) => {
         const target = e.target;
         console.log(target);
@@ -50,14 +34,15 @@ export function bindEvents(gridInstance, tableEl) {
         //console.log(pageBtn);
 
         const tableTr = target.closest('.rrc-table tr');
-        if(tableTr && tableTr.id) {
-            const selectTr = gridInstance.shadow.getElementById(targetId);
+        if(tableTr && tableTr.dataset.rowIdx !== undefined) {
+            //const selectTr = gridInstance.shadow.getElementById(targetId);
+            const selectTr = gridInstance.shadow.querySelector(`.rrc-table tr[data-row-idx="${targetIdx}"]`);
 
             /* 이전 로우 선택 해제 */
             if(selectTr && selectTr !== tableTr) selectTr.classList.remove('is-selected');
             /* 현재 로우 선택, 아이디 저장 */
             tableTr.classList.add('is-selected');
-            targetId = tableTr.id;
+            targetIdx = tableTr.dataset.rowIdx;
         }
 
         const tableTh= target.closest('.rrc-table th');

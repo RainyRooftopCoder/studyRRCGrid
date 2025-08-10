@@ -16,7 +16,8 @@ const clickEvent = () => {
     // const grid1 = new RRCGrid();
 
     grid.setConfig({
-        gridStyle: 'dark-round',
+        theme:'dark',
+        shape:'round',
         mode: 'edit',
         parentId: 'grid',
         parentWidth: '80vw',

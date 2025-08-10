@@ -38,12 +38,13 @@ export function createInput(col, value, rowIndex) {
             el = document.createElement('div');
             //name = `${col.key}-${Math.random().toString(36).slice(2)}`;
             name = generateId(`${col.key}`);
-            id = generateId(`${col.key}`);
             data = col.options.data;
             Object.entries(data || {}).forEach(([key, value]) => {
                 //console.log(key, value);
                 const label = document.createElement('label');
                 const radio = document.createElement('input');
+
+                id = generateId(`${col.key}`);
                 radio.type = 'radio';
                 radio.name = name;
                 radio.id = id;
@@ -61,14 +62,15 @@ export function createInput(col, value, rowIndex) {
             // const checkbox = document.createElement('input');
             //name = `${col.key}-${Math.random().toString(36).slice(2)}`;
             name = generateId(`${col.key}`);
-            id = generateId(`${col.key}`);
             if(col.options) {
                 Object.entries(col.options || {}).forEach(([key, value]) => {
                     const label = document.createElement('label');
                     const checkbox = document.createElement('input');
+
+                    id = generateId(`${col.key}`);
                     checkbox.type = 'checkbox';
                     checkbox.name = name;
-                    checkbox.name = id;
+                    checkbox.id = id;
                     checkbox.value = key;
                     //if (opt === value) checkbox.checked = true;
                     label.appendChild(checkbox);
@@ -78,8 +80,11 @@ export function createInput(col, value, rowIndex) {
             } else {
                 const label = document.createElement('label');
                 const checkbox = document.createElement('input');
+
+                id = generateId(`${col.key}`);
                 checkbox.type = 'checkbox';
                 checkbox.name = name;
+                checkbox.id = id;
                 checkbox.checked = !!value;
                 label.appendChild(checkbox);
                 el.appendChild(label);
