@@ -1,5 +1,11 @@
 
-export function  createPagination() {
+export function  createPagination(gridInstance, data = []) {
+    // console.log(gridInstance);
+    // console.log(gridInstance.shadowRoot);
+    // console.log(gridInstance.shadowRoot.querySelector(".rrc-root .rrc-info"));
+    // console.log(gridInstance.shadowRoot.querySelectorAll(".rrc-root .rrc-info"));
+    // console.log(gridInstance.shadowRoot.querySelectorAll(".rrc-root .rrc-info .page-size"));
+
     // 페이지네이션
     const pagination = document.createElement('div');
     pagination.className = 'rrc-pagination';

@@ -74,12 +74,9 @@ export default class RRCGrid extends HTMLElement {
         /* 버튼 영역 */
         const toolbar = createToolbar(this.config);
         /* 데이터 정보(건수, 데이터 사이즈) */
-        const info = createInfo(this.data);
+        const info = createInfo([]);
         /* 데이터 테이블 */
-        const gridWrapper = createTable(this.data, this.config);
-        /* 페이지네이션 */
-        const pagination = createPagination();
-
+        const gridWrapper = createTable([], this.config);
 
         // 기존 내용을 모두 지우고 새로 렌더링
         //this.shadow.innerHTML = '';
@@ -89,7 +86,6 @@ export default class RRCGrid extends HTMLElement {
             ...(this.config.gridToolBar ? [toolbar] : []),
             ...(this.config.gridInfo ? [info] : []),
             gridWrapper,
-            ...(this.config.gridPagination ? [pagination] : []),
         );
         //this.shadow.appendChild(stylesheet);
         // if(this.config.gridToolBar) this.shadow.appendChild(toolbar);
@@ -99,6 +95,33 @@ export default class RRCGrid extends HTMLElement {
 
         /* 이벤트 저장 함수 */
         bindEvents(this, gridWrapper);
+    }
+
+    setDate(data = []) {
+        //console.log(this._root);
+
+        /* 데이터 테이블 */
+        const newTable = createTable(this.data, this.config);
+        /* 페이지네이션 */
+        const newPagination = createPagination(this, this.data);
+
+        const oldTable = this._root.querySelector(".rrc-root .rrc-table");
+        //console.log(oldTable);
+
+        if (oldTable) {
+            oldTable.replaceWith(newTable); // ✅ 교체
+        } else {
+            this._root.append(newTable); // 없으면 그냥 추가
+        }
+
+        const oldPagination = this._root.querySelector(".rrc-root .rrc-pagination");
+        //console.log(oldPagination);
+
+        if (oldPagination) {
+            oldPagination.replaceWith(newPagination); // ✅ 교체
+        } else {
+            this._root.append(newPagination); // 없으면 그냥 추가
+        }
     }
 }
 

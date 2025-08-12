@@ -63,6 +63,8 @@ const clickEvent = () => {
                 gridEl.appendChild(grid);
                 // grid1.render(data);
                 // gridEl1.appendChild(grid1);
+                console.log("editDark");
+                grid.setDate(data);
             } else {
                 console.warn('rrc-grid element not found');
             }

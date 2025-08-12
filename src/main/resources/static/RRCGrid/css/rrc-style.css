@@ -11,6 +11,11 @@
     border-spacing: 0;
 }
 
+:host(.shape-round) .rrc-table thead th {
+    background-clip: padding-box;
+    z-index: 1;
+}
+
 :host(.shape-round) .rrc-table thead tr {
     border-top-left-radius: 1rem;
     border-top-right-radius: 1rem;
